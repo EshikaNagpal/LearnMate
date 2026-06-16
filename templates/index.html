@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnMate</title>
+
+```
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+```
+
+</head>
+
+<body>
+
+<div class="container">
+
+```
+<h1>📚 LearnMate</h1>
+
+<p class="subtitle">
+    Your AI Study Companion
+</p>
+
+<form method="POST">
+
+    <div class="card">
+
+        <h3>Choose Subject</h3>
+
+        <select name="subject">
+            <option>Programming</option>
+            <option>Data Science</option>
+            <option>Statistics</option>
+            <option>Economics</option>
+        </select>
+
+        <h3>Select Mode</h3>
+
+        <div class="modes">
+
+            <label>
+                <input type="radio"
+                       name="mode"
+                       value="explain"
+                       checked>
+                Explain Simply
+            </label>
+
+            <label>
+                <input type="radio"
+                       name="mode"
+                       value="notes">
+                Exam Notes
+            </label>
+
+            <label>
+                <input type="radio"
+                       name="mode"
+                       value="flashcards">
+                Flashcards
+            </label>
+
+            <label>
+                <input type="radio"
+                       name="mode"
+                       value="quiz">
+                Quiz Me
+            </label>
+
+        </div>
+
+        <textarea
+            name="question"
+            rows="6"
+            placeholder="Ask LearnMate anything..."
+            required>{{ question }}</textarea>
+
+        <button type="submit">
+            Ask LearnMate
+        </button>
+
+    </div>
+
+</form>
+
+{% if answer %}
+
+<div class="response-card">
+
+    <h2>🤖 LearnMate</h2>
+
+    <pre>{{ answer }}</pre>
+
+</div>
+
+{% endif %}
+```
+
+</div>
+
+</body>
+
+</html>
